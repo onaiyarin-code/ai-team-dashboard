@@ -64,51 +64,65 @@
           "mascot": "pink"
         }
       ],
-      "tab": "บานานารีสอร์ท"
+      "tab": "บานานารีสอร์ท",
+      "short": "บานานารีสอร์ท",
+      "rooms": [
+        "Lead",
+        "Research",
+        "Writer",
+        "Building",
+        "Finance",
+        "Quality"
+      ]
     },
     {
       "id": "content",
-      "nameEn": "Content & Media",
-      "nameTh": "บริษัทคอนเทนต์",
+      "nameEn": "CHOM Media",
+      "nameTh": "CHOM Media · คอนเทนต์",
+      "tab": "CHOM Media · คอนเทนต์",
+      "short": "CHOM Media",
       "line": "กำลังทำงาน",
+      "rooms": [
+        "Lead",
+        "Trend Research",
+        "Script Writer",
+        "2D Animation",
+        "Video Editor",
+        "Quality"
+      ],
       "agents": [
         {
           "id": "01",
           "name": "Aria",
           "dept": "Lead",
-          "status": "active",
           "line": "กำลังทำงาน",
           "mascot": "lavender"
         },
         {
           "id": "02",
           "name": "Nara",
-          "dept": "Research",
-          "status": "active",
+          "dept": "Trend Research",
           "line": "กำลังทำงาน",
-          "mascot": "lavender"
+          "mascot": "blue"
         },
         {
           "id": "03",
           "name": "Kira",
-          "dept": "Writer",
-          "status": "active",
+          "dept": "Script Writer",
           "line": "กำลังทำงาน",
           "mascot": "pink"
         },
         {
           "id": "04",
           "name": "Dao",
-          "dept": "Building",
-          "status": "active",
+          "dept": "2D Animation",
           "line": "กำลังทำงาน",
           "mascot": "yellow"
         },
         {
           "id": "05",
           "name": "Bean",
-          "dept": "Building",
-          "status": "active",
+          "dept": "Video Editor",
           "line": "กำลังทำงาน",
           "mascot": "mint"
         },
@@ -116,12 +130,10 @@
           "id": "06",
           "name": "Chan",
           "dept": "Quality",
-          "status": "active",
           "line": "กำลังทำงาน",
           "mascot": "blue"
         }
-      ],
-      "tab": "บริษัทคอนเทนต์"
+      ]
     }
   ]
 }
