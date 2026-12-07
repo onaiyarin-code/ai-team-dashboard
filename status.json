@@ -1,264 +1,125 @@
 {
-  "snapshotAt": "2026-12-07T06:10:53+07:00",
   "timezone": "Asia/Bangkok",
-  "resort": "Banana Village · 13 ห้อง + ส่วนกลาง · รองรับได้สูงสุด 30 คน",
-  "businesses": [
-    "Banana Village",
-    "อีคอมเมิร์ซ",
-    "คอนเทนต์"
-  ],
-  "departments": [
+  "companies": [
     {
-      "id": "research",
-      "nameTh": "วิจัย",
-      "nameEn": "Research"
-    },
-    {
-      "id": "writer",
-      "nameTh": "เขียน / คอนเทนต์",
-      "nameEn": "Writer"
-    },
-    {
-      "id": "builder",
-      "nameTh": "สร้าง",
-      "nameEn": "Builder"
-    },
-    {
-      "id": "qc",
-      "nameTh": "ตรวจงาน",
-      "nameEn": "QC"
-    },
-    {
-      "id": "finance",
-      "nameTh": "การเงิน",
-      "nameEn": "Finance"
-    }
-  ],
-  "staff": [
-    {
-      "id": "research",
-      "name": "ฝ่ายวิจัย",
-      "department": "research",
-      "accent": "lavender",
-      "status": "done",
-      "task": "",
-      "activity": "หาแอปออฟฟิศ AI บนมือถือเสร็จแล้ว",
-      "input": "แหล่งข้อมูลจากเว็บ",
-      "progress": 100,
-      "startedAt": null,
-      "updatedAt": "2026-12-07T06:10:53+07:00",
-      "steps": [],
-      "done": [
+      "id": "banana",
+      "nameEn": "Banana Village",
+      "nameTh": "บานาน่า วิลเลจ",
+      "line": "ทีม AI กำลังทำงาน",
+      "agents": [
         {
-          "task": "วิจัยโคลนเสียงพากย์ไทย"
+          "id": "01",
+          "name": "Aria",
+          "dept": "Lead",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "lavender"
         },
         {
-          "task": "คู่มือสไตล์ภาพ"
+          "id": "02",
+          "name": "Nalin",
+          "dept": "Research",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "blue"
         },
         {
-          "task": "วิจัยโปรเจกต์ออฟฟิศเสมือน (แนะนำ Agent Office Wars)"
+          "id": "03",
+          "name": "Vira",
+          "dept": "Writer",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "pink"
+        },
+        {
+          "id": "04",
+          "name": "Arun",
+          "dept": "Building",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "yellow"
+        },
+        {
+          "id": "05",
+          "name": "Mali",
+          "dept": "Building",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "mint"
+        },
+        {
+          "id": "06",
+          "name": "Pim",
+          "dept": "Finance",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "blue"
+        },
+        {
+          "id": "07",
+          "name": "Kitt",
+          "dept": "Quality",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "pink"
         }
       ]
     },
     {
-      "id": "writer",
-      "name": "ฝ่ายเขียน",
-      "department": "writer",
-      "accent": "pink",
-      "status": "idle",
-      "task": "",
-      "activity": "ว่าง · ยังไม่มีงานค้าง",
-      "input": "—",
-      "progress": 100,
-      "startedAt": null,
-      "updatedAt": "2026-12-07T05:17:00+07:00",
-      "steps": [],
-      "done": [
+      "id": "content",
+      "nameEn": "Content & Media",
+      "nameTh": "บริษัทคอนเทนต์",
+      "line": "ทีม AI กำลังทำงาน",
+      "agents": [
         {
-          "task": "แคปชั่นภาพแปะตอบคอมเมนต์",
-          "at": "05:17"
+          "id": "01",
+          "name": "Aria",
+          "dept": "Lead",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "lavender"
+        },
+        {
+          "id": "02",
+          "name": "Nara",
+          "dept": "Research",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "lavender"
+        },
+        {
+          "id": "03",
+          "name": "Kira",
+          "dept": "Writer",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "pink"
+        },
+        {
+          "id": "04",
+          "name": "Dao",
+          "dept": "Building",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "yellow"
+        },
+        {
+          "id": "05",
+          "name": "Bean",
+          "dept": "Building",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "mint"
+        },
+        {
+          "id": "06",
+          "name": "Chan",
+          "dept": "Quality",
+          "status": "active",
+          "line": "กำลังทำงาน",
+          "mascot": "blue"
         }
       ]
-    },
-    {
-      "id": "video",
-      "name": "ฝ่ายตัดต่อวิดีโอ",
-      "department": "builder",
-      "accent": "yellow",
-      "status": "done",
-      "task": "วิดีโอโปรโมท Banana Village (เรนเดอร์ใหม่)",
-      "activity": "วิดีโอ v5 เสร็จ: การ์ดมุมรับประทานอาหาร ไม่มีมาสคอต",
-      "input": "คลิปรีสอร์ท b1–b5 + รีลโดรนจากเพจ + รูปห้องพัก 3 รูป",
-      "progress": 100,
-      "startedAt": "2026-12-07T05:50:00+07:00",
-      "updatedAt": "2026-12-07T06:10:53+07:00",
-      "steps": [
-        {
-          "text": "ส่งมอบวิดีโอเวอร์ชัน v3b แล้ว",
-          "state": "done",
-          "at": "05:48"
-        },
-        {
-          "text": "ลบตัวละครออกจากทุกช่วง",
-          "state": "active"
-        },
-        {
-          "text": "เรนเดอร์ทั้งคลิปใหม่",
-          "state": "next"
-        },
-        {
-          "text": "ส่งตรวจ QC ก่อนส่งมอบ",
-          "state": "next"
-        }
-      ],
-      "done": [
-        {
-          "task": "ส่งมอบวิดีโอโปรโมท v3b",
-          "at": "05:48"
-        }
-      ]
-    },
-    {
-      "id": "graphics",
-      "name": "ฝ่ายกราฟิก",
-      "department": "builder",
-      "accent": "blue",
-      "status": "idle",
-      "task": "",
-      "activity": "ว่าง · งานกราฟิกวันนี้เสร็จแล้ว",
-      "input": "รูปจริงรีสอร์ท + รายการราคา",
-      "progress": 100,
-      "startedAt": null,
-      "updatedAt": "2026-12-07T05:54:00+07:00",
-      "steps": [],
-      "done": [
-        {
-          "task": "ภาพแปะตอบคอมเมนต์",
-          "at": "05:17"
-        },
-        {
-          "task": "ภาพป้ายราคารวม",
-          "at": "05:20"
-        },
-        {
-          "task": "แผนผังโครงสร้างธุรกิจ",
-          "at": "05:34"
-        },
-        {
-          "task": "แอนิเมชันออฟฟิศทีม AI",
-          "at": "05:54"
-        }
-      ]
-    },
-    {
-      "id": "backup",
-      "name": "ฝ่ายเอกสาร/สำรองข้อมูล",
-      "department": "builder",
-      "accent": "mint",
-      "status": "done",
-      "task": "ไฟล์สำรองงานทั้งหมด + สรุปภาษาไทย",
-      "activity": "เสร็จแล้ว · ส่งไฟล์สำรองและสรุปภาษาไทยแล้ว",
-      "input": "ไฟล์โปรเจกต์ทั้งหมดใน /workspace",
-      "progress": 100,
-      "startedAt": "2026-12-07T05:37:00+07:00",
-      "updatedAt": "2026-12-07T05:46:00+07:00",
-      "steps": [
-        {
-          "text": "รวบรวมไฟล์",
-          "state": "done"
-        },
-        {
-          "text": "ลบเลขบัญชีออกก่อนแชร์",
-          "state": "done"
-        },
-        {
-          "text": "เขียนสรุปภาษาไทย",
-          "state": "done"
-        },
-        {
-          "text": "บีบอัด zip",
-          "state": "done",
-          "at": "05:46"
-        }
-      ],
-      "done": [
-        {
-          "task": "ไฟล์สำรองงานทั้งหมด + สรุปภาษาไทย",
-          "at": "05:46"
-        }
-      ]
-    },
-    {
-      "id": "dev",
-      "name": "ฝ่ายพัฒนาระบบ",
-      "department": "builder",
-      "accent": "lavender",
-      "status": "review",
-      "task": "แดชบอร์ดทีม AI (สร้างใหม่แบบข้อความล้วน)",
-      "activity": "แดชบอร์ดตัวอักษรล้วนเสร็จ รอโฮสต์ลิงก์สาธารณะ",
-      "input": "ข้อกำหนดแดชบอร์ดจากเจ้าของ",
-      "progress": 90,
-      "startedAt": "2026-12-07T05:50:00+07:00",
-      "updatedAt": "2026-12-07T06:00:41+07:00",
-      "steps": [
-        {
-          "text": "ตัดตัวละครออก เหลือข้อความล้วน",
-          "state": "done"
-        },
-        {
-          "text": "ทำเป็น PWA และเปิดลิงก์ให้มือถือ",
-          "state": "active"
-        },
-        {
-          "text": "ทดสอบบนหน้าจอมือถือ",
-          "state": "next"
-        }
-      ]
-    },
-    {
-      "id": "qc",
-      "name": "ฝ่ายตรวจงาน QC",
-      "department": "qc",
-      "accent": "pink",
-      "status": "done",
-      "task": "ตรวจวิดีโอโปรโมทเวอร์ชันเรนเดอร์ใหม่",
-      "activity": "ตรวจวิดีโอ v5 ผ่านแล้ว",
-      "input": "วิดีโอโปรโมทเวอร์ชันถัดไป",
-      "progress": 100,
-      "startedAt": null,
-      "updatedAt": "2026-12-07T06:10:53+07:00",
-      "steps": [
-        {
-          "text": "ตรวจ v3b ผ่าน",
-          "state": "done",
-          "at": "05:48"
-        },
-        {
-          "text": "รอไฟล์ใหม่เพื่อตรวจ: ไม่มีตัวละคร ตัวหนังสือไทยถูก ไม่มีเลขบัญชี",
-          "state": "waiting"
-        }
-      ],
-      "done": [
-        {
-          "task": "ตรวจวิดีโอโปรโมท v3b",
-          "at": "05:48"
-        }
-      ]
-    },
-    {
-      "id": "finance",
-      "name": "ฝ่ายการเงิน",
-      "department": "finance",
-      "accent": "mint",
-      "status": "idle",
-      "task": "",
-      "activity": "ยังไม่มีงาน",
-      "input": "—",
-      "progress": 0,
-      "startedAt": null,
-      "updatedAt": null,
-      "steps": [],
-      "done": []
     }
   ]
 }
