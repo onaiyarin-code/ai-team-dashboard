@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHOM OFFICE · ออฟฟิศและ KPI</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--t:#1f2430;--m:#7a8191;--l:#e9ecf1;--f:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--t);font-family:Prompt,"Noto Sans Thai",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--l)}
+h1{font-size:20px;margin:0}a.back{color:var(--m);text-decoration:none;font-size:13px}
+.cnt{display:flex;gap:14px;font-size:13px;color:var(--m);flex-wrap:wrap}.cnt b{color:var(--t)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.wrap{display:grid;grid-template-columns:1fr 320px;gap:16px;padding:16px 20px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.floor{background:var(--f);border:1px solid var(--l);border-radius:18px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.room{background:#fff;border:1px solid var(--l);border-radius:14px;padding:8px 10px 4px}
+.room h3{font-size:13px;margin:2px 0 4px;display:flex;justify-content:space-between}.room h3 span{color:var(--m);font-weight:400}
+.desks{display:flex;flex-wrap:wrap;gap:2px}
+.desk{width:76px;text-align:center}.desk svg{width:76px;height:92px;overflow:visible}
+.nm{font-size:10px;font-weight:600;fill:var(--t)}.co{font-size:7.5px;fill:var(--m)}
+.work .bob{animation:bob 1.4s ease-in-out infinite}.work .arm{animation:type .35s ease-in-out infinite alternate}
+.work .scr{animation:glow 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.5px)}}@keyframes type{to{transform:translateY(1.6px)}}@keyframes glow{50%{opacity:.55}}
+.side>div{border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:12px}
+.side h2{font-size:14px;margin:0 0 8px}.row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--f)}
+.feed{font-size:12px;color:var(--m)}.feed div{padding:4px 0;border-bottom:1px solid var(--f)}.feed b{color:var(--t)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--l)}th{color:var(--m);font-weight:400}
+.sec{padding:0 20px 24px}.pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--f)}
+</style></head><body>
+<header><h1>CHOM OFFICE</h1><a class="back" href="./">← หน้าหลัก</a><div class="cnt" id="cnt"></div><div class="cnt" id="upd" style="margin-left:auto"></div></header>
+<div class="wrap"><div class="floor" id="floor"></div>
+<div class="side"><div><h2>พนักงานคะแนนสูงสุด</h2><div id="top"></div></div>
+<div><h2>งานล่าสุด</h2><div class="feed" id="feed"></div></div>
+<div><h2>รายงานประจำวัน (เพจ)</h2><div id="rep"></div></div>
+<div><h2>ฝ่ายบุคคล</h2><div class="feed" id="hr"></div></div></div></div>
+<div class="sec"><h2 style="font-size:15px">KPI พนักงาน</h2><div style="overflow-x:auto"><table id="kpi"></table></div>
+<p class="feed">เกณฑ์: QC ผ่านที่ 70/100 · เตือนเมื่อผ่านต่ำกว่า 75% หรือเฉลี่ยต่ำกว่า 70 · เปลี่ยนตัวเมื่อผ่านต่ำกว่า 60% หรือเฉลี่ยต่ำกว่า 60 (ดู 10 งานล่าสุด อย่างน้อย 5 งาน และทำงานครบ 7 วัน) · พนักงานดีเด่นประจำเดือน = คะแนนเฉลี่ยสูงสุด (อย่างน้อย 3 งาน ผ่าน 80%) · ได้ดีเด่น 2 ครั้ง = หัวหน้าฝ่าย</p></div>
+<script>
+const RELAY="https://chom-office-relay.chom-office.workers.dev";
+const ST={working:["#7fcf9f","กำลังทำงาน"],warning:["#f2c46d","เตือน"],"new-hire":["#8fb8f0","คนใหม่ (แทนคนเดิม)"],eom:["#f5b942","พนักงานดีเด่น"]};
+const ORDER=["lead","pagelead","rnd","research","writer","build","admin","finance","qc","legal"];
+function star(r,R,n=5){let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,q=i%2?r:R;p.push((q*Math.cos(a)).toFixed(1)+","+(q*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(" ")}"/>`}
+function hexa(R){let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i;p.push((R*Math.cos(a)).toFixed(1)+","+(R*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(" ")}"/>`}
+const SH={circle:'<circle r="17"/>',star:star(9,20),triangle:'<polygon points="0,-20 19,14 -19,14"/>',
+drop:'<path d="M0,-21C10,-8 16,0 16,6A16,16 0 1 1 -16,6C-16,0 -10,-8 0,-21Z"/>',square:'<rect x="-16" y="-16" width="32" height="32" rx="7"/>',
+leaf:'<path d="M-16,15C-17,-8 2,-18 17,-18C18,3 7,16 -16,15Z"/>',cloud:'<path d="M-15,12A9,9 0 0 1 -14,-5A11,11 0 0 1 4,-12A10,10 0 0 1 16,0A7,7 0 0 1 14,12Z"/>',
+hexagon:hexa(18),diamond:'<polygon points="0,-21 19,0 0,21 -19,0"/>',pill:'<rect x="-12" y="-19" width="24" height="38" rx="12"/>'};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function person(s){const st=ST[s.status]||ST.working,anim=s.status!=="warning"?"work":"";
+return`<div class="desk ${anim}" title="${esc(s.name)} · ${esc(s.role)}${s.score!=null?" · คะแนน "+s.score:""}"><svg viewBox="-38 -40 76 92">
+<text class="nm" y="-30" text-anchor="middle">${esc(s.name)}${s.status==="eom"?" ★":""}${s.lead?" (หัวหน้า)":""}</text>
+<circle cx="24" cy="-31" r="3.5" fill="${st[0]}"/>
+<g class="bob" transform="translate(0,0)"><g fill="${s.color}" stroke="#1f2430" stroke-opacity=".12">${SH[s.shape]||SH.circle}</g>
+<circle cx="-5.5" cy="-1" r="1.9" fill="#1f2430"/><circle cx="5.5" cy="-1" r="1.9" fill="#1f2430"/></g>
+<rect class="scr" x="-13" y="9" width="26" height="15" rx="2" fill="#dfe8f5"/><rect x="-2" y="24" width="4" height="4" fill="#cfd5de"/>
+<line class="arm" x1="-14" y1="14" x2="-9" y2="30" stroke="#1f2430" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/>
+<line class="arm" x1="14" y1="14" x2="9" y2="30" stroke="#1f2430" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round" style="animation-delay:.17s"/>
+<rect x="-34" y="28" width="68" height="9" rx="3" fill="#eef0f4"/><rect x="-30" y="37" width="3" height="12" fill="#e2e5ea"/><rect x="27" y="37" width="3" height="12" fill="#e2e5ea"/>
+<text class="co" y="46" text-anchor="middle">${esc((s.companyName||"").slice(0,16))}</text></svg></div>`}
+async function get(u,f){try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return r.json()}catch(e){}try{return await (await fetch(f,{cache:"no-store"})).json()}catch(e){return null}}
+const pct=x=>x==null?"-":Math.round(x*100)+"%";
+async function load(){const b=await get(RELAY+"/board","kpi.json"),r=await get(RELAY+"/report","report.json");if(!b)return;
+const S=b.staff,c=k=>S.filter(s=>s.status===k).length;
+document.getElementById("cnt").innerHTML=Object.entries(ST).map(([k,v])=>`<span><i class="dot" style="background:${v[0]}"></i><b>${c(k)}</b> ${v[1]}</span>`).join("")+`<span>คิวงาน <b>${b.queued}</b></span>`;
+document.getElementById("upd").textContent="อัปเดต "+new Date(b.updated).toLocaleString("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})+" (เวลาไทย)";
+const by={};S.forEach(s=>(by[s.dept]=by[s.dept]||[]).push(s));
+document.getElementById("floor").innerHTML=ORDER.filter(d=>by[d]).map(d=>`<div class="room"><h3>${esc(by[d][0].deptTh)}<span>${by[d].length} คน</span></h3><div class="desks">${by[d].map(person).join("")}</div></div>`).join("");
+document.getElementById("top").innerHTML=S.filter(s=>s.score!=null).sort((a,b)=>b.score-a.score).slice(0,6).map(s=>`<div class="row"><span><i class="dot" style="background:${(ST[s.status]||ST.working)[0]}"></i>${esc(s.name)} · ${esc(s.role)}</span><b>${s.score}</b></div>`).join("")||'<div class="feed">ยังไม่มีงานที่ให้คะแนน</div>';
+document.getElementById("feed").innerHTML=S.filter(s=>s.latest).sort((a,b)=>a.latest.at<b.latest.at?1:-1).slice(0,10).map(s=>`<div>${new Date(s.latest.at).toLocaleTimeString("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"})} <b>${esc(s.name)}</b> ${esc(s.latest.title)}${s.latest.score!=null?` · ${s.latest.score} ${s.latest.pass?"ผ่าน":"ไม่ผ่าน"}`:""}</div>`).join("");
+document.getElementById("hr").innerHTML=(b.hr?.log||[]).map(x=>`<div>${esc(x)}</div>`).join("")||"<div>ยังไม่มีการเปลี่ยนแปลง</div>";
+if(r){document.getElementById("rep").innerHTML=Object.values(r.pages).map(p=>`<div class="row"><span>${esc(p.name)}</span><span class="pill">${p.approval==="approved"?"อนุมัติแล้ว":"รออนุมัติตัวอย่าง"} · โพสต์ ${p.posted}</span></div>`).join("")+`<div class="feed" style="margin-top:6px">รออนุมัติ ${r.needsApproval.length} ชิ้น · โพสต์อัตโนมัติ: ${r.postingGlobal==="on"?"เปิด":"ปิด"}</div>`}
+document.getElementById("kpi").innerHTML="<tr><th>พนักงาน</th><th>ฝ่าย</th><th>สถานะ</th><th>งาน</th><th>ผ่าน QC</th><th>เฉลี่ย</th><th>ตรงเวลา</th><th>แก้งาน</th><th>งานล่าสุด</th></tr>"+S.map(s=>`<tr><td>${esc(s.name)}${s.formerNames.length?` <span class="feed">(แทน ${esc(s.formerNames.join(", "))})</span>`:""}</td><td>${esc(s.deptTh)}</td><td><i class="dot" style="background:${(ST[s.status]||ST.working)[0]}"></i>${(ST[s.status]||ST.working)[1]}</td><td>${s.jobs||(s.reviewed?"ตรวจ "+s.reviewed:0)}</td><td>${pct(s.passRate)}</td><td>${s.score??"-"}</td><td>${pct(s.onTimeRate)}</td><td>${s.revisions||0}</td><td>${esc(s.latest?.title||"-")}</td></tr>`).join("")}
+load();setInterval(load,60000);
+</script></body></html>
