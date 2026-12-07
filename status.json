@@ -3,7 +3,6 @@
   "companies": [
     {
       "id": "banana",
-      "nameEn": "Banana Village",
       "nameTh": "บานานารีสอร์ท",
       "line": "กำลังทำงาน",
       "agents": [
@@ -12,88 +11,88 @@
           "name": "เลขาคิม",
           "dept": "เลขา",
           "deptTh": "เลขา",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
-          "unread": 1,
-          "mascot": "lavender"
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "mascot": "lavender",
+          "role": "Executive Assistant"
         },
         {
           "id": "02",
           "name": "Nalin",
           "dept": "Research",
           "deptTh": "วิจัย",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
-          "unread": 1,
-          "mascot": "blue"
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "mascot": "blue",
+          "role": "Research"
         },
         {
           "id": "03",
           "name": "Vira",
           "dept": "Writer",
           "deptTh": "เขียน",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "pink"
+          "mascot": "pink",
+          "role": "Writer"
         },
         {
           "id": "04",
           "name": "Arun",
           "dept": "Building",
           "deptTh": "สร้างงาน",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "yellow"
+          "mascot": "yellow",
+          "role": "Production"
         },
         {
           "id": "05",
           "name": "Mali",
           "dept": "Building",
           "deptTh": "สร้างงาน",
-          "line": "ส่งงานแล้ว",
-          "preview": "ส่งงานแล้ว",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "mint"
+          "mascot": "mint",
+          "role": "Production"
         },
         {
           "id": "06",
           "name": "Pim",
           "dept": "Finance",
           "deptTh": "การเงิน",
-          "line": "ยังไม่มีข้อความ",
-          "preview": "ยังไม่มีข้อความ",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "blue"
+          "mascot": "blue",
+          "role": "Finance"
         },
         {
           "id": "07",
           "name": "Kitt",
           "dept": "Quality",
           "deptTh": "ตรวจงาน",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "pink"
+          "mascot": "pink",
+          "role": "Quality Assurance"
         },
         {
           "id": "08",
           "name": "Lin",
           "dept": "กฎหมาย",
           "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "mint"
+          "mascot": "mint",
+          "role": "Legal & Compliance"
         }
       ],
       "tab": "บานานารีสอร์ท",
@@ -110,10 +109,9 @@
     },
     {
       "id": "content",
-      "nameEn": "CHOM Media",
-      "nameTh": "CHOM Media · คอนเทนต์",
-      "tab": "CHOM Media · คอนเทนต์",
-      "short": "CHOM Media",
+      "nameTh": "ชมมีเดีย",
+      "tab": "ชมมีเดีย",
+      "short": "ชมมีเดีย",
       "line": "กำลังทำงาน",
       "rooms": [
         "เลขา",
@@ -130,77 +128,162 @@
           "name": "เลขาคิม",
           "dept": "เลขา",
           "deptTh": "เลขา",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
-          "unread": 1,
-          "mascot": "lavender"
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "mascot": "lavender",
+          "role": "Executive Assistant"
         },
         {
           "id": "02",
           "name": "Nara",
           "dept": "Trend Research",
           "deptTh": "วิจัยเทรนด์",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
-          "unread": 1,
-          "mascot": "blue"
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "mascot": "blue",
+          "role": "Trend Research"
         },
         {
           "id": "03",
           "name": "Kira",
           "dept": "Script Writer",
           "deptTh": "เขียนบท",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "pink"
+          "mascot": "pink",
+          "role": "Scriptwriter"
         },
         {
           "id": "04",
           "name": "Dao",
           "dept": "2D Animation",
           "deptTh": "แอนิเมชัน 2D",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "yellow"
+          "mascot": "yellow",
+          "role": "2D Animation"
         },
         {
           "id": "05",
           "name": "Bean",
           "dept": "Video Editor",
           "deptTh": "ตัดต่อวิดีโอ",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "mint"
+          "mascot": "mint",
+          "role": "Video Editor"
         },
         {
           "id": "06",
           "name": "Chan",
           "dept": "Quality",
           "deptTh": "ตรวจงาน",
-          "line": "กำลังทำงาน",
-          "preview": "ยังไม่มีข้อความ",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "blue"
+          "mascot": "blue",
+          "role": "Quality Assurance"
         },
         {
           "id": "08",
           "name": "Lin",
           "dept": "กฎหมาย",
           "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
-          "line": "กำลังทำงาน",
-          "preview": "กำลังทำงาน",
-          "time": "ตอนนี้",
+          "line": "No messages yet",
+          "preview": "No messages yet",
           "unread": 0,
-          "mascot": "pink"
+          "mascot": "pink",
+          "role": "Legal & Compliance"
+        }
+      ]
+    },
+    {
+      "id": "wealth",
+      "nameTh": "Wealth Capital",
+      "tab": "Wealth Capital",
+      "short": "Wealth Capital",
+      "tagline": "Investment & Trading",
+      "logo": "wealth-capital-logo.jpg",
+      "line": "รอเริ่มงาน",
+      "rooms": [
+        "เลขา",
+        "วิเคราะห์ตลาด",
+        "ความเสี่ยง",
+        "วิศวกรรม",
+        "รายงาน",
+        "กฎหมาย"
+      ],
+      "agents": [
+        {
+          "id": "01",
+          "name": "เลขาคิม",
+          "dept": "เลขา",
+          "deptTh": "เลขา",
+          "mascot": "lavender",
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "role": "Executive Assistant"
+        },
+        {
+          "id": "02",
+          "name": "Mina",
+          "dept": "Market",
+          "deptTh": "วิเคราะห์ตลาด",
+          "mascot": "blue",
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "role": "Market Analyst"
+        },
+        {
+          "id": "03",
+          "name": "Rian",
+          "dept": "Risk",
+          "deptTh": "ความเสี่ยง",
+          "mascot": "yellow",
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "role": "Risk Manager"
+        },
+        {
+          "id": "04",
+          "name": "Theo",
+          "dept": "Engineering",
+          "deptTh": "วิศวกรรม",
+          "mascot": "mint",
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "role": "EA Engineer"
+        },
+        {
+          "id": "05",
+          "name": "Nida",
+          "dept": "Journal",
+          "deptTh": "รายงาน",
+          "mascot": "pink",
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "role": "Reporting"
+        },
+        {
+          "id": "08",
+          "name": "Lin",
+          "dept": "กฎหมาย",
+          "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
+          "mascot": "blue",
+          "line": "No messages yet",
+          "preview": "No messages yet",
+          "unread": 0,
+          "role": "Legal & Compliance"
         }
       ]
     }

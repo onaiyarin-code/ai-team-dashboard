@@ -1,5 +1,5 @@
-const CACHE = "ai-team-shell-v9";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon.svg", "./icon.svg", "./og-image.png"];
+const CACHE = "ai-team-shell-v10";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon.svg", "./icon.svg", "./og-image.png", "./wealth-capital-logo.jpg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
