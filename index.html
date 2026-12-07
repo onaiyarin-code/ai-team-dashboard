@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ทีม AI">
+<meta name="apple-mobile-web-app-title" content="CHOM AI">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="ทีม AI กำลังทำงาน">
+<meta name="description" content="กำลังทำงาน">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>ทีม AI</title>
+<title>CHOM AI</title>
 <style>
 :root{--bg:#fff;--page:#f3f3f6;--text:#1c1c1e;--sub:#5c5c64;--mute:#8e8e93;--line:#ececf0;--track:#f1f1f4;--soft:#fafafb;--lavender:#cdb8f2;--lavender-ink:#6b4fa0;--yellow:#f3e19a;--mint:#bfe8d3;--pink:#f6cdd8;--blue:#c5e0f5;--green:#2f9e68;--amber:#d4a017}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +23,7 @@ body{display:flex;justify-content:center;min-height:100vh}
 header.top{padding:calc(18px + env(safe-area-inset-top,0px)) 20px 8px;position:relative;z-index:2}
 .clock{font-size:12.5px;font-weight:500;color:var(--sub)}
 .eyebrow{margin-top:12px;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.1em}
-h1{margin-top:2px;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.12}
+h1{margin-top:8px;font-size:34px;font-weight:700;letter-spacing:.04em;line-height:1.12}
 .th{margin-top:2px;font-size:16px;font-weight:600;color:var(--sub)}
 .tabs{display:flex;gap:6px;margin-top:16px;padding:4px;background:var(--track);border-radius:999px}
 .tabs a{flex:1;min-height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:13px;font-weight:600;padding:0 8px;text-align:center}
@@ -88,11 +88,11 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
 <div class="app">
   <header class="top">
     <div class="clock" id="clock">—</div>
-    <div class="eyebrow">ทีม AI</div>
-    <h1 id="co-en">Banana Village</h1>
-    <div class="th" id="co-th">บานาน่า วิลเลจ</div>
+    
+    <h1>CHOM AI</h1>
+    <div class="th" id="co-sub">บานานารีสอร์ท</div>
     <nav class="tabs" id="tabs" role="tablist"></nav>
-    <p class="tagline" id="tagline">ทีม AI กำลังทำงาน</p>
+    <p class="tagline" id="tagline">กำลังทำงาน</p>
   </header>
   <section class="office" id="office" aria-label="สำนักงานทีม AI">
     <div class="rooms">
@@ -107,7 +107,7 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
   </section>
   <div class="sec">เอเจนต์ทั้งหมด</div>
   <div class="list" id="list"></div>
-  <footer>ทีม AI กำลังทำงาน<br>หน้านี้เป็นหน้านำเสนอ</footer>
+  <footer>กำลังทำงาน<br>หน้านี้เป็นหน้านำเสนอของ CHOM AI</footer>
 </div>
 <script type="application/json" id="data">{
   "timezone": "Asia/Bangkok",
@@ -115,8 +115,8 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
     {
       "id": "banana",
       "nameEn": "Banana Village",
-      "nameTh": "บานาน่า วิลเลจ",
-      "line": "ทีม AI กำลังทำงาน",
+      "nameTh": "บานานารีสอร์ท",
+      "line": "กำลังทำงาน",
       "agents": [
         {
           "id": "01",
@@ -174,13 +174,14 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
           "line": "กำลังทำงาน",
           "mascot": "pink"
         }
-      ]
+      ],
+      "tab": "บานานารีสอร์ท"
     },
     {
       "id": "content",
       "nameEn": "Content & Media",
       "nameTh": "บริษัทคอนเทนต์",
-      "line": "ทีม AI กำลังทำงาน",
+      "line": "กำลังทำงาน",
       "agents": [
         {
           "id": "01",
@@ -230,7 +231,8 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
           "line": "กำลังทำงาน",
           "mascot": "blue"
         }
-      ]
+      ],
+      "tab": "บริษัทคอนเทนต์"
     }
   ]
 }</script>
@@ -264,14 +266,13 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
   }
   function render(){
     const c=company();
-    document.getElementById("co-en").textContent=c.nameEn;
-    document.getElementById("co-th").textContent=c.nameTh;
-    document.getElementById("tagline").textContent=c.line||"ทีม AI กำลังทำงาน";
-    document.title="ทีม AI · "+c.nameEn;
+    document.getElementById("co-sub").textContent=c.tab||c.nameTh;
+    document.getElementById("tagline").textContent=c.line||"กำลังทำงาน";
+    document.title="CHOM AI";
     const tabs=document.getElementById("tabs");
     tabs.innerHTML=data.companies.map(x=>{
       const on=x.id===c.id;
-      return '<a href="#'+x.id+'" role="tab" aria-selected="'+on+'">'+(x.id==="banana"?x.nameEn:x.nameTh)+"</a>";
+      return '<a href="#'+x.id+'" role="tab" aria-selected="'+on+'">'+(x.tab||x.nameTh)+"</a>";
     }).join("");
     const delays=["","d2","d3","d4","d5"];
     document.getElementById("floaters").innerHTML=c.agents.slice(0,5).map((a,i)=>

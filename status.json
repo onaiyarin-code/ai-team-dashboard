@@ -4,8 +4,8 @@
     {
       "id": "banana",
       "nameEn": "Banana Village",
-      "nameTh": "บานาน่า วิลเลจ",
-      "line": "ทีม AI กำลังทำงาน",
+      "nameTh": "บานานารีสอร์ท",
+      "line": "กำลังทำงาน",
       "agents": [
         {
           "id": "01",
@@ -63,13 +63,14 @@
           "line": "กำลังทำงาน",
           "mascot": "pink"
         }
-      ]
+      ],
+      "tab": "บานานารีสอร์ท"
     },
     {
       "id": "content",
       "nameEn": "Content & Media",
       "nameTh": "บริษัทคอนเทนต์",
-      "line": "ทีม AI กำลังทำงาน",
+      "line": "กำลังทำงาน",
       "agents": [
         {
           "id": "01",
@@ -119,7 +120,8 @@
           "line": "กำลังทำงาน",
           "mascot": "blue"
         }
-      ]
+      ],
+      "tab": "บริษัทคอนเทนต์"
     }
   ]
 }
