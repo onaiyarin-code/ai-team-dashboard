@@ -36,20 +36,22 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left
 <p class="feed">เกณฑ์: QC ผ่านที่ 70/100 · เตือนเมื่อผ่านต่ำกว่า 75% หรือเฉลี่ยต่ำกว่า 70 · เปลี่ยนตัวเมื่อผ่านต่ำกว่า 60% หรือเฉลี่ยต่ำกว่า 60 (ดู 10 งานล่าสุด อย่างน้อย 5 งาน และทำงานครบ 7 วัน) · พนักงานดีเด่นประจำเดือน = คะแนนเฉลี่ยสูงสุด (อย่างน้อย 3 งาน ผ่าน 80%) · ได้ดีเด่น 2 ครั้ง = หัวหน้าฝ่าย</p></div>
 <script>
 const RELAY="https://chom-office-relay.chom-office.workers.dev";
-const ST={working:["#7fcf9f","กำลังทำงาน"],warning:["#f2c46d","เตือน"],"new-hire":["#8fb8f0","คนใหม่ (แทนคนเดิม)"],eom:["#f5b942","พนักงานดีเด่น"]};
-const ORDER=["lead","pagelead","rnd","research","writer","build","admin","finance","qc","legal"];
+const ST={working:["#7fcf9f","กำลังทำงาน"],warning:["#f2c46d","เตือน"],"new-hire":["#8fb8f0","คนใหม่ (แทนคนเดิม)"],eom:["#f5b942","พนักงานดีเด่น"],planned:["#c9ced8","แผน (รออนุมัติ)"]};
+const ORDER=["lead","pagelead","rnd","research","writer","build","admin","ads","watch","product","marketing","trade","demo","finance","qc","legal"];
 function star(r,R,n=5){let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,q=i%2?r:R;p.push((q*Math.cos(a)).toFixed(1)+","+(q*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(" ")}"/>`}
 function hexa(R){let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i;p.push((R*Math.cos(a)).toFixed(1)+","+(R*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(" ")}"/>`}
 const SH={circle:'<circle r="17"/>',star:star(9,20),triangle:'<polygon points="0,-20 19,14 -19,14"/>',
 drop:'<path d="M0,-21C10,-8 16,0 16,6A16,16 0 1 1 -16,6C-16,0 -10,-8 0,-21Z"/>',square:'<rect x="-16" y="-16" width="32" height="32" rx="7"/>',
 leaf:'<path d="M-16,15C-17,-8 2,-18 17,-18C18,3 7,16 -16,15Z"/>',cloud:'<path d="M-15,12A9,9 0 0 1 -14,-5A11,11 0 0 1 4,-12A10,10 0 0 1 16,0A7,7 0 0 1 14,12Z"/>',
-hexagon:hexa(18),diamond:'<polygon points="0,-21 19,0 0,21 -19,0"/>',pill:'<rect x="-12" y="-19" width="24" height="38" rx="12"/>'};
+hexagon:hexa(18),diamond:'<polygon points="0,-21 19,0 0,21 -19,0"/>',pill:'<rect x="-12" y="-19" width="24" height="38" rx="12"/>',bolt:'<polygon points="4,-21 -14,3 -2,3 -6,21 14,-4 2,-4"/>',
+moon:'<path d="M6,-19A19,19 0 1 0 17,8A15,15 0 1 1 6,-19Z"/>',heart:'<path d="M0,18C-22,2 -16,-18 0,-8C16,-18 22,2 0,18Z"/>',sun:star(15,20,10),
+ring:'<path fill-rule="evenodd" d="M0,-18A18,18 0 1 1 0,18A18,18 0 1 1 0,-18ZM0,-7A7,7 0 1 0 0,7A7,7 0 1 0 0,-7Z"/>',plus:'<path d="M-6,-18H6V-6H18V6H6V18H-6V6H-18V-6H-6Z"/>'};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function person(s){const st=ST[s.status]||ST.working,anim=s.status!=="warning"?"work":"";
+function person(s){const st=ST[s.status]||ST.working,anim=!["warning","planned"].includes(s.status)?"work":"";
 return`<div class="desk ${anim}" title="${esc(s.name)} · ${esc(s.role)}${s.score!=null?" · คะแนน "+s.score:""}"><svg viewBox="-38 -40 76 92">
 <text class="nm" y="-30" text-anchor="middle">${esc(s.name)}${s.status==="eom"?" ★":""}${s.lead?" (หัวหน้า)":""}</text>
 <circle cx="24" cy="-31" r="3.5" fill="${st[0]}"/>
-<g class="bob" transform="translate(0,0)"><g fill="${s.color}" stroke="#1f2430" stroke-opacity=".12">${SH[s.shape]||SH.circle}</g>
+<g class="bob" opacity="${s.status==="planned"?.45:1}"><g fill="${s.color}" stroke="#1f2430" stroke-opacity=".12">${SH[s.shape]||SH.circle}</g>
 <circle cx="-5.5" cy="-1" r="1.9" fill="#1f2430"/><circle cx="5.5" cy="-1" r="1.9" fill="#1f2430"/></g>
 <rect class="scr" x="-13" y="9" width="26" height="15" rx="2" fill="#dfe8f5"/><rect x="-2" y="24" width="4" height="4" fill="#cfd5de"/>
 <line class="arm" x1="-14" y1="14" x2="-9" y2="30" stroke="#1f2430" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/>
