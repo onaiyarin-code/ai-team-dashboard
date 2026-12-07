@@ -1,4 +1,4 @@
-const CACHE = "ai-team-shell-v11";
+const CACHE = "ai-team-shell-v12";
 const SHELL = ["./", "./index.html", "./command.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon.svg", "./icon.svg", "./og-image.png", "./wealth-capital-logo.jpg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
