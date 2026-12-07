@@ -9,70 +9,103 @@
       "agents": [
         {
           "id": "01",
-          "name": "Aria",
-          "dept": "Lead",
-          "status": "active",
+          "name": "เลขาคิม",
+          "dept": "เลขา",
+          "deptTh": "เลขา",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "lavender"
         },
         {
           "id": "02",
           "name": "Nalin",
           "dept": "Research",
-          "status": "active",
+          "deptTh": "วิจัย",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "blue"
         },
         {
           "id": "03",
           "name": "Vira",
           "dept": "Writer",
-          "status": "active",
+          "deptTh": "เขียน",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "pink"
         },
         {
           "id": "04",
           "name": "Arun",
           "dept": "Building",
-          "status": "active",
+          "deptTh": "สร้างงาน",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "yellow"
         },
         {
           "id": "05",
           "name": "Mali",
           "dept": "Building",
-          "status": "active",
-          "line": "กำลังทำงาน",
+          "deptTh": "สร้างงาน",
+          "line": "ส่งงานแล้ว",
+          "preview": "ส่งงานแล้ว",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "mint"
         },
         {
           "id": "06",
           "name": "Pim",
           "dept": "Finance",
-          "status": "active",
-          "line": "กำลังทำงาน",
+          "deptTh": "การเงิน",
+          "line": "ยังไม่มีข้อความ",
+          "preview": "ยังไม่มีข้อความ",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "blue"
         },
         {
           "id": "07",
           "name": "Kitt",
           "dept": "Quality",
-          "status": "active",
+          "deptTh": "ตรวจงาน",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "pink"
+        },
+        {
+          "id": "08",
+          "name": "Lin",
+          "dept": "กฎหมาย",
+          "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
+          "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
+          "mascot": "mint"
         }
       ],
       "tab": "บานานารีสอร์ท",
       "short": "บานานารีสอร์ท",
       "rooms": [
-        "Lead",
-        "Research",
-        "Writer",
-        "Building",
-        "Finance",
-        "Quality"
+        "เลขา",
+        "วิจัย",
+        "เขียน",
+        "สร้างงาน",
+        "การเงิน",
+        "ตรวจงาน",
+        "กฎหมาย"
       ]
     },
     {
@@ -83,55 +116,91 @@
       "short": "CHOM Media",
       "line": "กำลังทำงาน",
       "rooms": [
-        "Lead",
-        "Trend Research",
-        "Script Writer",
-        "2D Animation",
-        "Video Editor",
-        "Quality"
+        "เลขา",
+        "วิจัยเทรนด์",
+        "เขียนบท",
+        "แอนิเมชัน 2D",
+        "ตัดต่อวิดีโอ",
+        "ตรวจงาน",
+        "กฎหมาย"
       ],
       "agents": [
         {
           "id": "01",
-          "name": "Aria",
-          "dept": "Lead",
+          "name": "เลขาคิม",
+          "dept": "เลขา",
+          "deptTh": "เลขา",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "lavender"
         },
         {
           "id": "02",
           "name": "Nara",
           "dept": "Trend Research",
+          "deptTh": "วิจัยเทรนด์",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "blue"
         },
         {
           "id": "03",
           "name": "Kira",
           "dept": "Script Writer",
+          "deptTh": "เขียนบท",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "pink"
         },
         {
           "id": "04",
           "name": "Dao",
           "dept": "2D Animation",
+          "deptTh": "แอนิเมชัน 2D",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "yellow"
         },
         {
           "id": "05",
           "name": "Bean",
           "dept": "Video Editor",
+          "deptTh": "ตัดต่อวิดีโอ",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "mint"
         },
         {
           "id": "06",
           "name": "Chan",
           "dept": "Quality",
+          "deptTh": "ตรวจงาน",
           "line": "กำลังทำงาน",
+          "preview": "ยังไม่มีข้อความ",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "blue"
+        },
+        {
+          "id": "08",
+          "name": "Lin",
+          "dept": "กฎหมาย",
+          "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
+          "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
+          "mascot": "pink"
         }
       ]
     }

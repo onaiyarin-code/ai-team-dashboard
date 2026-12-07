@@ -85,7 +85,7 @@ h1{margin-top:8px;font-size:34px;font-weight:700;letter-spacing:.04em;line-heigh
   }
 }
 .sec{padding:16px 20px 4px;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.04em}
-/* Agent list — white chat-list style */
+/* Team list */
 .list{padding-bottom:28px}
 .arow{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#fff}
 .arow .id{font-size:11px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:2px}
@@ -96,7 +96,37 @@ h1{margin-top:8px;font-size:34px;font-weight:700;letter-spacing:.04em;line-heigh
 @media (prefers-reduced-motion:reduce){.dot{animation-duration:8s}}
 .line{margin-top:2px;font-size:13px;color:var(--sub)}
 .now{font-size:11px;color:var(--mute);font-weight:500}
-footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line-height:1.6}
+footer{text-align:center;padding:8px 20px 88px;font-size:11px;color:#b4b4ba;line-height:1.6}
+
+/* Team chat list */
+.chatwrap{padding-bottom:76px}
+.chat-h{display:flex;align-items:center;gap:8px;padding:12px 20px 6px;font-size:13px;font-weight:700;color:var(--text)}
+.chat-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#cdb8f2;color:#5b3f8a;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.chat-toggle{width:100%;border:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 20px 6px;font-size:13px;font-weight:700;color:var(--text);font-family:inherit;cursor:pointer;text-align:left}
+.chat-toggle .chev{color:var(--mute);font-weight:500;font-size:11px}
+.crow{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px 16px 12px 18px;text-align:left;font-family:inherit;cursor:pointer}
+.crow:active{background:var(--soft)}
+.cavatar{position:relative;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.crow .mascot{width:44px;height:48px;animation:none}
+.ubadge{position:absolute;right:-2px;top:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#8b6cc9;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;z-index:1}
+.cmain{min-width:0}
+.ctitle{display:block;font-size:14.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ctitle .dot{margin-right:6px;vertical-align:middle}
+.cprev{display:block;margin-top:2px;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctime{font-size:11px;color:var(--mute);font-weight:500;padding-top:2px;white-space:nowrap}
+.searchbar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:440px;bottom:0;z-index:5;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+.searchbar input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--track);padding:0 18px;font-size:14px;color:var(--text);font-family:inherit;outline:none}
+.searchbar input::placeholder{color:var(--mute)}
+.thread{display:none;padding:8px 16px 28px}
+.thread.open{display:block}
+.thread-back{border:0;background:transparent;color:var(--text);font-size:14px;font-weight:600;font-family:inherit;padding:8px 0;cursor:pointer}
+.thread h2{font-size:16px;font-weight:700;margin:4px 0 12px;letter-spacing:0}
+.tmsg{padding:12px 0;border-bottom:1px solid var(--line)}
+.tmsg .when{font-size:11px;color:var(--mute);margin-top:4px}
+.chatwrap.hide,.office.hide,footer.hide,.sec-old{ }
+.app.thread-on .office,.app.thread-on .chatwrap,.app.thread-on footer,.app.thread-on .searchbar{display:none}
+.app.thread-on .thread{display:block}
+
 </style>
 </head>
 <body>
@@ -120,9 +150,21 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
     </div>
     <div id="floaters"></div>
   </section>
-  <div class="sec">เอเจนต์ทั้งหมด</div>
-  <div class="list" id="list"></div>
+  <div class="chatwrap" id="chatwrap">
+    <div class="chat-h" id="unread-h">ยังไม่ได้อ่าน <span class="chat-count" id="unread-n">0</span></div>
+    <div id="unread-list"></div>
+    <button type="button" class="chat-toggle" id="team-toggle" aria-expanded="true">ทีมงาน <span class="chev" id="team-chev">▾</span></button>
+    <div id="team-list"></div>
+  </div>
   <footer>กำลังทำงาน<br>หน้านี้เป็นหน้านำเสนอของ CHOM OFFICE</footer>
+  <div class="searchbar" id="searchbar">
+    <input type="search" id="chat-search" placeholder="ค้นหา หรือพิมพ์ @ เพื่อเริ่มแชท" autocomplete="off">
+  </div>
+  <section class="thread" id="thread" hidden>
+    <button type="button" class="thread-back" id="thread-back">← กลับ</button>
+    <h2 id="thread-title"></h2>
+    <div id="thread-feed"></div>
+  </section>
 </div>
 <script type="application/json" id="data">{
   "timezone": "Asia/Bangkok",
@@ -135,70 +177,103 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
       "agents": [
         {
           "id": "01",
-          "name": "Aria",
-          "dept": "Lead",
-          "status": "active",
+          "name": "เลขาคิม",
+          "dept": "เลขา",
+          "deptTh": "เลขา",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "lavender"
         },
         {
           "id": "02",
           "name": "Nalin",
           "dept": "Research",
-          "status": "active",
+          "deptTh": "วิจัย",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "blue"
         },
         {
           "id": "03",
           "name": "Vira",
           "dept": "Writer",
-          "status": "active",
+          "deptTh": "เขียน",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "pink"
         },
         {
           "id": "04",
           "name": "Arun",
           "dept": "Building",
-          "status": "active",
+          "deptTh": "สร้างงาน",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "yellow"
         },
         {
           "id": "05",
           "name": "Mali",
           "dept": "Building",
-          "status": "active",
-          "line": "กำลังทำงาน",
+          "deptTh": "สร้างงาน",
+          "line": "ส่งงานแล้ว",
+          "preview": "ส่งงานแล้ว",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "mint"
         },
         {
           "id": "06",
           "name": "Pim",
           "dept": "Finance",
-          "status": "active",
-          "line": "กำลังทำงาน",
+          "deptTh": "การเงิน",
+          "line": "ยังไม่มีข้อความ",
+          "preview": "ยังไม่มีข้อความ",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "blue"
         },
         {
           "id": "07",
           "name": "Kitt",
           "dept": "Quality",
-          "status": "active",
+          "deptTh": "ตรวจงาน",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "pink"
+        },
+        {
+          "id": "08",
+          "name": "Lin",
+          "dept": "กฎหมาย",
+          "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
+          "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
+          "mascot": "mint"
         }
       ],
       "tab": "บานานารีสอร์ท",
       "short": "บานานารีสอร์ท",
       "rooms": [
-        "Lead",
-        "Research",
-        "Writer",
-        "Building",
-        "Finance",
-        "Quality"
+        "เลขา",
+        "วิจัย",
+        "เขียน",
+        "สร้างงาน",
+        "การเงิน",
+        "ตรวจงาน",
+        "กฎหมาย"
       ]
     },
     {
@@ -209,55 +284,91 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
       "short": "CHOM Media",
       "line": "กำลังทำงาน",
       "rooms": [
-        "Lead",
-        "Trend Research",
-        "Script Writer",
-        "2D Animation",
-        "Video Editor",
-        "Quality"
+        "เลขา",
+        "วิจัยเทรนด์",
+        "เขียนบท",
+        "แอนิเมชัน 2D",
+        "ตัดต่อวิดีโอ",
+        "ตรวจงาน",
+        "กฎหมาย"
       ],
       "agents": [
         {
           "id": "01",
-          "name": "Aria",
-          "dept": "Lead",
+          "name": "เลขาคิม",
+          "dept": "เลขา",
+          "deptTh": "เลขา",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "lavender"
         },
         {
           "id": "02",
           "name": "Nara",
           "dept": "Trend Research",
+          "deptTh": "วิจัยเทรนด์",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 1,
           "mascot": "blue"
         },
         {
           "id": "03",
           "name": "Kira",
           "dept": "Script Writer",
+          "deptTh": "เขียนบท",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "pink"
         },
         {
           "id": "04",
           "name": "Dao",
           "dept": "2D Animation",
+          "deptTh": "แอนิเมชัน 2D",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "yellow"
         },
         {
           "id": "05",
           "name": "Bean",
           "dept": "Video Editor",
+          "deptTh": "ตัดต่อวิดีโอ",
           "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "mint"
         },
         {
           "id": "06",
           "name": "Chan",
           "dept": "Quality",
+          "deptTh": "ตรวจงาน",
           "line": "กำลังทำงาน",
+          "preview": "ยังไม่มีข้อความ",
+          "time": "ตอนนี้",
+          "unread": 0,
           "mascot": "blue"
+        },
+        {
+          "id": "08",
+          "name": "Lin",
+          "dept": "กฎหมาย",
+          "deptTh": "ทีมกฎหมาย · ตรวจคำต้องห้าม",
+          "line": "กำลังทำงาน",
+          "preview": "กำลังทำงาน",
+          "time": "ตอนนี้",
+          "unread": 0,
+          "mascot": "pink"
         }
       ]
     }
@@ -307,13 +418,67 @@ footer{text-align:center;padding:8px 20px 28px;font-size:11px;color:#b4b4ba;line
     document.getElementById("floaters").innerHTML=c.agents.slice(0,5).map((a,i)=>
       '<div class="floater f'+(i+1)+'">'+blob(a.mascot, delays[i])+"</div>"
     ).join("");
-    document.getElementById("list").innerHTML=c.agents.map((a,i)=>
-      '<div class="arow">'+blob(a.mascot, delays[i%5])+
-      '<div><div class="id">'+a.id+'</div><div class="nm"><i class="dot"></i> '+a.name+' <span class="dept">| '+a.dept+"</span></div>"+
-      '<div class="line">'+a.line+'</div></div><div class="now">ตอนนี้</div></div>'
-    ).join("");
+    drawChats();
   }
-  window.addEventListener("hashchange", render);
+  function deptOf(a){return a.deptTh||a.dept||"";}
+  function previewOf(a){return a.preview||a.line||"ยังไม่มีข้อความ";}
+  function timeOf(a){return a.time||"ตอนนี้";}
+  function titleOf(a){return a.id+" — "+a.name+" | "+deptOf(a);}
+  function q(){return (document.getElementById("chat-search").value||"").trim().toLowerCase();}
+  function matches(a,s){
+    if(!s) return true;
+    const t=(a.id+" "+a.name+" "+deptOf(a)+" "+previewOf(a)).toLowerCase();
+    return t.indexOf(s.replace(/^@/,""))>=0;
+  }
+  function crow(a){
+    const badge=a.unread?('<span class="ubadge">'+a.unread+"</span>"):"";
+    return '<button type="button" class="crow" data-id="'+a.id+'">'+
+      '<span class="cavatar">'+blob(a.mascot,"")+badge+"</span>"+
+      '<span class="cmain"><span class="ctitle"><i class="dot"></i> '+titleOf(a)+"</span>"+
+      '<span class="cprev">'+previewOf(a)+"</span></span>"+
+      '<span class="ctime">'+timeOf(a)+"</span></button>";
+  }
+  let teamOpen=true;
+  function drawChats(){
+    const c=company();
+    const s=q();
+    const unread=c.agents.filter(function(a){return a.unread && matches(a,s);});
+    const all=c.agents.filter(function(a){return matches(a,s);});
+    document.getElementById("unread-n").textContent=String(c.agents.filter(function(a){return a.unread;}).length);
+    document.getElementById("unread-list").innerHTML=unread.map(crow).join("");
+    document.getElementById("unread-h").style.display=unread.length?"flex":(s?"none":"flex");
+    document.getElementById("team-list").style.display=teamOpen?"block":"none";
+    document.getElementById("team-chev").textContent=teamOpen?"▾":"▸";
+    document.getElementById("team-toggle").setAttribute("aria-expanded", teamOpen?"true":"false");
+    document.getElementById("team-list").innerHTML=all.map(crow).join("");
+    [].forEach.call(document.querySelectorAll(".crow"), function(btn){
+      btn.addEventListener("click", function(){ openThread(btn.getAttribute("data-id")); });
+    });
+  }
+  function openThread(id){
+    const c=company();
+    const a=c.agents.find(function(x){return x.id===id;});
+    if(!a) return;
+    document.querySelector(".app").classList.add("thread-on");
+    const th=document.getElementById("thread");
+    th.hidden=false;
+    document.getElementById("thread-title").textContent=titleOf(a);
+    const line=previewOf(a);
+    const empty=(!line||line==="ยังไม่มีข้อความ");
+    document.getElementById("thread-feed").innerHTML=empty
+      ? '<div class="tmsg">ยังไม่มีข้อความ</div>'
+      : '<div class="tmsg">'+line+'<div class="when">'+timeOf(a)+"</div></div>";
+  }
+  function closeThread(){
+    document.querySelector(".app").classList.remove("thread-on");
+    document.getElementById("thread").hidden=true;
+  }
+  document.getElementById("team-toggle").addEventListener("click", function(){
+    teamOpen=!teamOpen; drawChats();
+  });
+  document.getElementById("chat-search").addEventListener("input", drawChats);
+  document.getElementById("thread-back").addEventListener("click", closeThread);
+  window.addEventListener("hashchange", function(){ closeThread(); render(); });
   if(!location.hash) location.hash="#banana";
   render(); clock(); setInterval(clock,1000);
   if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
